@@ -1,0 +1,381 @@
+{
+  "info": {
+    "_postman_id": "8126aca9-d848-4761-8bd5-0749abddf75b",
+    "name": "TP TMDB",
+    "description": "Collection du TP « Utilisation d'une API » réalisée avec l'API TMDB (The Movie Database).  \nURL de base : [https://api.themoviedb.org/3](https://api.themoviedb.org/3)  \nVariables d'environnement nécessaires : base_url et api_key (la clé n'est pas publiée).  \nToutes les requêtes utilisent la méthode GET et renvoient du JSON.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "33376507"
+  },
+  "item": [
+    {
+      "name": "6 - Comparaison notes",
+      "item": [
+        {
+          "name": "6a - Inception",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/movie/27205?api_key={{api_key}}&language=fr-FR",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "movie",
+                "27205"
+              ],
+              "query": [
+                {
+                  "key": "api_key",
+                  "value": "{{api_key}}"
+                },
+                {
+                  "key": "language",
+                  "value": "fr-FR"
+                }
+              ]
+            },
+            "description": "Détails du film Inception (id 27205). Note : 8.373."
+          },
+          "response": []
+        },
+        {
+          "name": "6b - Blood Diamond",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/movie/1372?api_key={{api_key}}&language=fr-FR",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "movie",
+                "1372"
+              ],
+              "query": [
+                {
+                  "key": "api_key",
+                  "value": "{{api_key}}"
+                },
+                {
+                  "key": "language",
+                  "value": "fr-FR"
+                }
+              ]
+            },
+            "description": "Détails du film Blood Diamond (id 1372). Note : 7.564."
+          },
+          "response": []
+        },
+        {
+          "name": "6c - Titanic",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/movie/597?api_key={{api_key}}&language=fr-FR",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "movie",
+                "597"
+              ],
+              "query": [
+                {
+                  "key": "api_key",
+                  "value": "{{api_key}}"
+                },
+                {
+                  "key": "language",
+                  "value": "fr-FR"
+                }
+              ]
+            },
+            "description": "Détails du film Titanic (id 597). Note : 7.9."
+          },
+          "response": []
+        },
+        {
+          "name": "6d -Shutter Island",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/movie/ 11324?api_key={{api_key}}&language=fr-FR",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "movie",
+                " 11324"
+              ],
+              "query": [
+                {
+                  "key": "api_key",
+                  "value": "{{api_key}}"
+                },
+                {
+                  "key": "language",
+                  "value": "fr-FR"
+                }
+              ]
+            },
+            "description": "Détails du film Shutter Island (id 11324). Note : 8.2."
+          },
+          "response": []
+        },
+        {
+          "name": "6e - Le Loup de Wall Street",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/movie/106646?api_key={{api_key}}&language=fr-FR",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "movie",
+                "106646"
+              ],
+              "query": [
+                {
+                  "key": "api_key",
+                  "value": "{{api_key}}"
+                },
+                {
+                  "key": "language",
+                  "value": "fr-FR"
+                }
+              ]
+            },
+            "description": "Détails du film Le Loup de Wall Street (id 106646). Note : 8.027."
+          },
+          "response": []
+        }
+      ],
+      "description": "Comparaison des notes TMDB (vote_average) de 5 films de Leonardo DiCaprio.  \nChaque requête appelle /movie/{id} pour obtenir la note et la popularité du film.  \nLes 3 films les mieux notés : 1. Inception (8.373), 2. Shutter Island (8.2), 3. Le Loup de Wall Street (8.027)."
+    },
+    {
+      "name": "1.1 - Recherche film par titre",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        },
+        "description": "Recherche un film à partir de son titre avec l'endpoint /search/movie.  \nLe paramètre query contient le titre (ici \"Inception\").  \nRésultat : 200 OK, une liste de films dans \"results\". Inception a l'id 27205."
+      },
+      "response": []
+    },
+    {
+      "name": "1.2 - Recherche avec filtres multiples",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/discover/movie?api_key={{api_key}}&language=fr-FR&primary_release_year=2010&vote_average.gte=7&vote_count.gte=1000&sort_by=vote_average.desc",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "discover",
+            "movie"
+          ],
+          "query": [
+            {
+              "key": "api_key",
+              "value": "{{api_key}}"
+            },
+            {
+              "key": "language",
+              "value": "fr-FR"
+            },
+            {
+              "key": "primary_release_year",
+              "value": "2010"
+            },
+            {
+              "key": "vote_average.gte",
+              "value": "7"
+            },
+            {
+              "key": "vote_count.gte",
+              "value": "1000"
+            },
+            {
+              "key": "sort_by",
+              "value": "vote_average.desc"
+            }
+          ]
+        },
+        "description": "Recherche de films avec plusieurs filtres grâce à l'endpoint /discover/movie.\n\n- primary_release_year=2010 : films sortis en 2010\n    \n- vote_average.gte=7 : note supérieure ou égale à 7\n    \n- vote_count.gte=1000 : au moins 1000 votes\n    \n- sort_by=vote_average.desc : tri par note décroissante  \n    Résultat : 200 OK, Inception arrive en tête."
+      },
+      "response": []
+    },
+    {
+      "name": "2 - Détails d'un film",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/movie/27205?api_key={{api_key}}&language=fr-FR&append_to_response=credits",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "movie",
+            "27205"
+          ],
+          "query": [
+            {
+              "key": "api_key",
+              "value": "{{api_key}}"
+            },
+            {
+              "key": "language",
+              "value": "fr-FR"
+            },
+            {
+              "key": "append_to_response",
+              "value": "credits"
+            }
+          ]
+        },
+        "description": "Récupère la fiche complète d'un film à partir de son id TMDB avec /movie/{id}.  \nLe paramètre append_to_response=credits ajoute la liste des acteurs.  \nFilm testé : Inception (id 27205). Résultat : titre, date de sortie, synopsis, genres, budget, note et acteurs."
+      },
+      "response": []
+    },
+    {
+      "name": "3 - Recherche acteur par nom",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/search/person?api_key={{api_key}}&query=Leonardo DiCaprio&language=fr-FR",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "search",
+            "person"
+          ],
+          "query": [
+            {
+              "key": "api_key",
+              "value": "{{api_key}}"
+            },
+            {
+              "key": "query",
+              "value": "Leonardo DiCaprio"
+            },
+            {
+              "key": "language",
+              "value": "fr-FR"
+            }
+          ]
+        },
+        "description": "Recherche une personne par son nom avec l'endpoint /search/person.  \nLe paramètre query contient le nom (ici \"Leonardo DiCaprio\").  \nRésultat : 200 OK. L'id TMDB de Leonardo DiCaprio est 6193."
+      },
+      "response": []
+    },
+    {
+      "name": "4 - Filmographie acteur",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/person/6193/movie_credits?api_key={{api_key}}&language=fr-FR",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "person",
+            "6193",
+            "movie_credits"
+          ],
+          "query": [
+            {
+              "key": "api_key",
+              "value": "{{api_key}}"
+            },
+            {
+              "key": "language",
+              "value": "fr-FR"
+            }
+          ]
+        },
+        "description": "Récupère la filmographie d'un acteur à partir de son id avec /person/{id}/movie_credits.  \nActeur testé : Leonardo DiCaprio (id 6193).  \nLa liste \"cast\" contient les films où il joue, la liste \"crew\" ceux où il a un autre rôle (producteur...)."
+      },
+      "response": []
+    },
+    {
+      "name": "5a - Films populaires page 1",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/movie/popular?api_key={{api_key}}&language=fr-FR&page=1",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "movie",
+            "popular"
+          ],
+          "query": [
+            {
+              "key": "api_key",
+              "value": "{{api_key}}"
+            },
+            {
+              "key": "language",
+              "value": "fr-FR"
+            },
+            {
+              "key": "page",
+              "value": "1"
+            }
+          ]
+        },
+        "description": "Récupère les films actuellement populaires avec l'endpoint /movie/popular.  \nL'API renvoie 20 films par page : cette requête donne les films 1 à 20."
+      },
+      "response": []
+    },
+    {
+      "name": "5b - Films populaires page 2",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/movie/popular?api_key={{api_key}}&language=fr-FR&page=2",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "movie",
+            "popular"
+          ],
+          "query": [
+            {
+              "key": "api_key",
+              "value": "{{api_key}}"
+            },
+            {
+              "key": "language",
+              "value": "fr-FR"
+            },
+            {
+              "key": "page",
+              "value": "2"
+            }
+          ]
+        },
+        "description": "Même requête avec page=2 : elle donne les films 21 à 40.  \nOn garde les 10 premiers pour obtenir les 30 films les plus populaires au total."
+      },
+      "response": []
+    }
+  ]
+}

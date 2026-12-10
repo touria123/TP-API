@@ -230,4 +230,4 @@ GET {{base_url}}/movie/{id_film}?api_key={{api_key}}&language=fr-FR
 **Question : mon URL est-elle bien publiée et accessible depuis le web ?**
 **Oui.** Le déploiement est indiqué « Successful ». J'ai ouvert le lien dans une fenêtre de navigation privée, sans être connectée à Postman, et la documentation s'affiche avec toutes les requêtes de la collection.
 
-**Remarque :** le bouton « Send request » de la documentation publique renvoie une erreur `403`. C'est normal : la clé API n'est volontairement pas publiée (elle reste dans une variable d'environnement Postman), donc l'API refuse la requête.
+

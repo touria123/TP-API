@@ -1,6 +1,6 @@
 # TP 1 – Utilisation d'une API (TMDB avec Postman)
 
-- **Étudiante :** Touria
+- **Étudiante :** Touria SERRAKH
 - **API utilisée :** [The Movie Database (TMDB)](https://developer.themoviedb.org/) – `https://api.themoviedb.org/3`
 - **Outil :** Postman
 - **Documentation publiée :** https://tp-tmdb-touria.docs.buildwithfern.com
